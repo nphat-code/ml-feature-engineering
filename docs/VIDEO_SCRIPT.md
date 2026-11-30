@@ -1,164 +1,168 @@
-# Kịch bản Quay Video Thuyết trình Seminar (Bản rút gọn)
+# Kịch bản Quay Video Thuyết trình Seminar (Bản đọc tự nhiên)
 **Chủ đề:** Chapter 5: Feature Engineering (*Designing Machine Learning Systems* – Chip Huyen)  
-**Đối tượng nộp:** Giảng viên (danh xưng: **em – thầy**)  
-**Thời lượng dự kiến:** ~11 – 13 phút (tốc độ đọc ~130 – 150 từ/phút)
+**Phong cách:** Trình bày trực tiếp, tự nhiên, chuẩn mực học thuật (danh xưng: **em – thầy**)  
+**Thời lượng dự kiến:** ~11 – 12 phút  
 
-> **Lưu ý khi quay:** Bỏ qua **Slide 15 (Tổng kết)** và **Slide 16 (Tài liệu tham khảo)**. Sau khi nói xong Slide 14, chuyển thẳng sang Slide cuối (Cảm ơn) hoặc dừng ghi hình sau câu kết.
-
----
-
-## Bảng phân bổ thời lượng
-
-| Phần | Slides | Thời lượng dự kiến |
-| :--- | :---: | :---: |
-| Mở đầu & Đặt vấn đề | Slide 1 – 3 | ~1.5 phút |
-| Phần 1: Learned Features vs. Engineered Features | Slide 4 | ~1.0 phút |
-| Phần 2: Các kỹ thuật Feature Engineering cốt lõi | Slide 5 – 9 | ~4.5 phút |
-| Phần 3: Data Leakage (Rò rỉ dữ liệu) | Slide 10 – 12 | ~3.0 phút |
-| Phần 4: Engineering Good Features | Slide 13 – 14 | ~2.0 phút |
-| Kết thúc | Slide cuối | ~0.2 phút |
-| **Tổng cộng** | **14 slides nội dung** | **~12 phút** |
+> **Lưu ý khi quay:** Ẩn hoặc bỏ qua **Slide 15 (Tổng kết)** và **Slide 16 (Tài liệu tham khảo)**. Sau khi nói xong Slide 14, chuyển thẳng sang Slide cảm ơn và kết thúc video.
 
 ---
 
 ## Slide 1: Giới thiệu đề tài *(~20 giây)*
-> Em chào thầy. Hôm nay em xin trình bày bài seminar về chủ đề **Feature Engineering**, dựa trên Chương 5 trong cuốn *Designing Machine Learning Systems* của tác giả Chip Huyen. Đây là bước chuyển đổi dữ liệu thô thành đầu vào có ý nghĩa cho mô hình học máy, ảnh hưởng trực tiếp đến độ chính xác và tính ổn định khi vận hành thực tế.
+> Dạ em chào thầy. Hôm nay em xin trình bày bài seminar về Chương 5: **Feature Engineering**, dựa trên cuốn *Designing Machine Learning Systems* của tác giả Chip Huyen.
+>
+> Trong một hệ thống học máy, đây là bước chuyển dữ liệu thô thành đầu vào có ý nghĩa, và cũng là phần ảnh hưởng trực tiếp đến độ chính xác cũng như sự ổn định của mô hình khi vận hành thực tế.
 
 *(Chuyển Slide 2)*
 
 ---
 
 ## Slide 2: Nội dung chính *(~20 giây)*
-> Bài trình bày của em gồm năm phần chính: thứ nhất là bản chất và vai trò của Feature Engineering; thứ hai là so sánh giữa đặc trưng tự học và đặc trưng thủ công; thứ ba là sáu kỹ thuật xử lý đặc trưng cốt lõi; thứ tư là vấn đề rò rỉ dữ liệu (Data Leakage) và cách phòng tránh; cuối cùng là tiêu chí đánh giá một đặc trưng tốt.
+> Bài trình bày của em hôm nay gồm năm phần chính.
+>
+> Đầu tiên là bản chất và vai trò của Feature Engineering. Thứ hai là so sánh giữa đặc trưng tự học và đặc trưng do con người thiết kế. Thứ ba là sáu kỹ thuật xử lý đặc trưng thường gặp nhất. Thứ tư là vấn đề rò rỉ dữ liệu, tức Data Leakage, cùng cách phòng tránh. Và cuối cùng là cách đánh giá để nhận biết một đặc trưng tốt.
 
 *(Chuyển Slide 3)*
 
 ---
 
 ## Slide 3: Đặt vấn đề – Tầm quan trọng của Feature Engineering *(~50 giây)*
-> Trước hết, **Feature Engineering** là quá trình biến đổi dữ liệu thô thành các đặc trưng phù hợp để mô hình học quy luật hiệu quả.
+> Nói ngắn gọn, **Feature Engineering** là quá trình biến đổi dữ liệu thô thành các đặc trưng phù hợp để mô hình học quy luật hiệu quả hơn.
 >
-> Bước này rất quan trọng theo nguyên lý: đầu vào là rác thì đầu ra cũng là rác. Lý do thứ nhất là mô hình học máy chỉ tính toán trên dữ liệu dạng số, trong khi dữ liệu thực tế chứa nhiều văn bản, thời gian, giá trị thiếu hoặc thang đo chênh lệch. Lý do thứ hai là mô hình không tự hiểu bối cảnh nghiệp vụ nếu không được diễn giải trước.
+> Bước này quan trọng vì một nguyên lý rất cơ bản: đầu vào là rác thì đầu ra cũng là rác. Điều này đến từ hai lý do. Thứ nhất, mô hình học máy chỉ tính toán được trên dữ liệu dạng số, trong khi dữ liệu thực tế lại lẫn rất nhiều văn bản, ngày giờ, ô trống hoặc các cột có thang đo chênh lệch nhau. Thứ hai, mô hình không tự hiểu bối cảnh nghiệp vụ nếu ta không diễn giải trước.
 >
-> Ví dụ trong bài toán dự đoán thời gian di chuyển của xe công nghệ, thay vì chỉ đưa vào tọa độ thô và mốc giờ `'17:45'`, việc tính sẵn `khoảng cách = 8.5 km`, gắn cờ `giờ cao điểm = 1` và `trời mưa = 1` giúp mô hình nắm bắt quy luật nhanh và dự đoán chính xác hơn.
+> Nhìn vào ví dụ trên slide với bài toán dự đoán thời gian chuyến xe công nghệ: nếu chỉ đưa vào tọa độ thô và mốc 17 giờ 45, mô hình sẽ rất khó học. Nhưng khi ta tính sẵn khoảng cách 8,5 km, kèm thêm cờ giờ cao điểm bằng 1 và cờ trời mưa bằng 1, mô hình sẽ nắm bắt quy luật nhanh và dự đoán chính xác hơn nhiều.
 
 *(Chuyển Slide 4)*
 
 ---
 
 ## Slide 4: Learned Features vs. Engineered Features *(~1 phút)*
-> Một câu hỏi thường đặt ra là khi Deep Learning đã có thể tự học đặc trưng, việc thiết kế đặc trưng thủ công có còn cần thiết không? Câu trả lời là có, vì mỗi hướng phù hợp với một loại dữ liệu khác nhau.
+> Một câu hỏi thường gặp là hiện nay Deep Learning đã tự học được đặc trưng rồi, vậy việc thiết kế đặc trưng thủ công có còn cần thiết nữa không? Câu trả lời là vẫn rất cần, vì mỗi cách làm phù hợp với một loại dữ liệu khác nhau.
 >
-> **Learned Features** do mạng nơ-ron tự trích xuất, phù hợp với dữ liệu phi cấu trúc như ảnh, video hay văn bản, nhưng đòi hỏi nhiều dữ liệu, chi phí tính toán cao và khó giải thích. Ngược lại, **Engineered Features** do con người thiết kế dựa trên kiến thức nghiệp vụ vẫn rất hiệu quả với dữ liệu dạng bảng trong tài chính, ngân hàng hay bán lẻ, nhờ chi phí nhẹ và dễ giải thích.
+> Như bảng so sánh trên slide, **Learned Features** do mạng nơ-ron tự trích xuất rất hiệu quả trên dữ liệu phi cấu trúc như ảnh, âm thanh hay văn bản. Tuy nhiên, cách này cần lượng dữ liệu lớn, tốn GPU và kết quả dạng hộp đen nên khó giải thích.
 >
-> Trong thực tế, nhiều hệ thống kết hợp cả hai cách này. Chẳng hạn, YouTube vừa dùng vector nhúng tự học để biểu diễn nội dung video, vừa dùng các đặc trưng thủ công như lịch sử tương tác gần đây để xếp hạng gợi ý.
+> Ngược lại, **Engineered Features** do con người thiết kế từ hiểu biết nghiệp vụ lại rất phù hợp với dữ liệu dạng bảng trong tài chính, ngân hàng hay bán lẻ, vì nó nhẹ, cần ít dữ liệu hơn và giải thích được rõ ràng.
+>
+> Trong thực tế, các hệ thống lớn thường kết hợp cả hai. Chẳng hạn như YouTube, hệ thống vừa dùng vector nhúng tự học để hiểu nội dung video, vừa dùng các đặc trưng thủ công như số lượt click gần đây để sắp xếp thứ tự video hiển thị trên trang chủ.
 
 *(Chuyển Slide 5)*
 
 ---
 
 ## Slide 5: Tổng quan các kỹ thuật xử lý đặc trưng *(~20 giây)*
-> Tiếp theo, em xin trình bày sáu nhóm kỹ thuật Feature Engineering cơ bản trong Chương 5: xử lý dữ liệu khuyết thiếu, chuẩn hóa thang đo, rời rạc hóa, mã hóa biến phân loại, tổ hợp đặc trưng và nhúng vị trí.
+> Sang phần tiếp theo, Chương 5 đúc kết sáu nhóm kỹ thuật xử lý đặc trưng cơ bản nhất: xử lý dữ liệu khuyết thiếu, chuẩn hóa thang đo, rời rạc hóa, mã hóa biến phân loại, tổ hợp đặc trưng và nhúng vị trí. Em xin đi lần lượt vào từng kỹ thuật.
 
 *(Chuyển Slide 6)*
 
 ---
 
 ## Slide 6: Xử lý dữ liệu khuyết thiếu *(~1 phút)*
-> Kỹ thuật đầu tiên là xử lý dữ liệu khuyết thiếu. Trước khi xóa dòng hay điền giá trị thay thế, cần xác định cơ chế gây thiếu dữ liệu:
-> - **MCAR**: thiếu ngẫu nhiên hoàn toàn, ví dụ mất log do lỗi mạng.
-> - **MAR**: thiếu phụ thuộc vào một biến khác đã biết, chẳng hạn tỷ lệ không khai báo cân nặng khác nhau theo giới tính.
-> - **MNAR**: thiếu phụ thuộc vào chính giá trị của cột đó, ví dụ người có thu nhập cao thường từ chối khai báo lương.
+> Đầu tiên là xử lý dữ liệu khuyết thiếu. Khi thấy bảng dữ liệu có các ô trống, ta không nên vội xóa dòng hay điền ngay giá trị trung bình, mà cần xem dữ liệu bị thiếu theo cơ chế nào.
 >
-> Với trường hợp MNAR, xóa dòng sẽ làm mất nhóm đối tượng quan trọng, còn điền giá trị trung bình sẽ làm sai lệch thông tin. Giải pháp phù hợp là kết hợp điền bằng Median hoặc KNN với việc tạo thêm cột cờ **Missing Indicator** như `income_is_missing = 1`, giúp mô hình tận dụng chính trạng thái khuyết thiếu làm tín hiệu dự đoán.
+> Có ba cơ chế chính:
+> - **MCAR** là thiếu ngẫu nhiên hoàn toàn do lỗi kỹ thuật, ví dụ rớt mạng làm mất vài dòng log.
+> - **MAR** là thiếu phụ thuộc vào một biến khác đã biết, chẳng hạn phụ nữ thường ít khai báo cân nặng hơn nam giới.
+> - **MNAR** là thiếu do chính giá trị của cột đó, ví dụ người có thu nhập rất cao thường từ chối khai báo mức lương.
+>
+> Với trường hợp MNAR, nếu xóa dòng thì sẽ mất luôn nhóm đối tượng đặc biệt này, còn nếu chỉ điền giá trị trung bình thì lại làm sai lệch dữ liệu. Vì vậy, ngoài việc điền bằng Median hoặc mô hình như KNN, một cách rất hiệu quả là tạo thêm cột cờ **Missing Indicator**, chẳng hạn `income_is_missing = 1`, để giữ lại chính hành vi không khai báo như một tín hiệu cho mô hình.
 
 *(Chuyển Slide 7)*
 
 ---
 
 ## Slide 7: Chuẩn hóa phạm vi dữ liệu (Scaling) *(~1 phút)*
-> Kỹ thuật thứ hai là chuẩn hóa thang đo (**Scaling**) nhằm đưa các biến số về cùng khoảng giá trị hợp lý, ví dụ khi cột `Tuổi` chỉ vài chục nhưng cột `Thu nhập` lên tới hàng chục triệu.
+> Kỹ thuật thứ hai là chuẩn hóa thang đo, hay **Scaling**, nhằm đưa các biến số về cùng một khoảng giá trị hợp lý. Ví dụ trong cùng một bảng, cột tuổi chỉ từ 18 đến 60, trong khi cột thu nhập lại lên tới hàng chục triệu.
 >
-> Bước này bắt buộc với các thuật toán dựa trên khoảng cách như KNN, SVM hoặc tối ưu bằng Gradient Descent như mạng nơ-ron, giúp tránh bị chi phối bởi biến có giá trị lớn và hội tụ nhanh hơn. Ngược lại, các mô hình dạng cây như Random Forest hay XGBoost không cần chuẩn hóa vì chỉ phân nhánh theo thứ tự lớn nhỏ.
+> Với các thuật toán dựa trên khoảng cách như KNN, SVM hay tối ưu bằng Gradient Descent như mạng nơ-ron, bước chuẩn hóa là bắt buộc để biến có giá trị lớn không lấn át biến nhỏ và giúp mô hình hội tụ nhanh hơn. Còn với các mô hình dạng cây như Random Forest hay XGBoost thì không cần bước này, vì cây chỉ chia nhánh theo thứ tự lớn nhỏ.
 >
-> Ba phương pháp phổ biến là **Min-Max Scaling** đưa về `[0, 1]` nhưng nhạy với ngoại lai; **Standardization (Z-score)** ổn định hơn với trung bình 0, độ lệch chuẩn 1; và **Log Transformation** cho dữ liệu lệch đuôi dài như doanh thu. Nguyên tắc bắt buộc là chỉ `fit` bộ chuẩn hóa trên tập Train rồi áp dụng tham số đó cho tập Test.
+> Có ba cách chuẩn hóa thông dụng: **Min-Max Scaling** đưa dữ liệu về đoạn 0 đến 1 nhưng khá nhạy với ngoại lai; **Standardization**, tức Z-score, đưa về trung bình 0 và độ lệch chuẩn 1 nên ổn định hơn; và **Log Transformation** giúp nén khoảng cách cho các dữ liệu lệch đuôi dài như doanh thu hay lượt xem.
+>
+> Có một nguyên tắc bắt buộc ở đây là chỉ `fit` bộ chuẩn hóa trên tập Train, rồi lấy đúng tham số đó để `transform` sang tập Test.
 
 *(Chuyển Slide 8)*
 
 ---
 
 ## Slide 8: Rời rạc hóa & Mã hóa biến phân loại *(~1 phút 15 giây)*
-> Kỹ thuật thứ ba là **rời rạc hóa (Binning)**, chia biến liên tục thành các khoảng để giúp mô hình tuyến tính học quan hệ phi tuyến và giảm ảnh hưởng của ngoại lai.
+> Thứ ba là **rời rạc hóa**, hay **Binning** — tức chia một biến liên tục thành các khoảng nhỏ. Cách này giúp các mô hình tuyến tính học được quan hệ phi tuyến và giảm bớt ảnh hưởng của nhiễu hay ngoại lai.
 >
-> Với biến dạng chữ, ta cần **mã hóa biến phân loại (Encoding)**. Nếu biến có thứ tự tự nhiên như *Thấp, Trung bình, Cao*, dùng **Ordinal Encoding**. Nếu không có thứ tự và ít danh mục, dùng **One-Hot Encoding**; nhưng cách này sẽ gây bùng nổ số chiều khi có quá nhiều danh mục.
+> Kế tiếp là **mã hóa biến phân loại** để đổi dữ liệu dạng chữ sang số. Nếu biến có thứ tự tự nhiên như Thấp, Trung bình, Cao, ta dùng **Ordinal Encoding** gán các số 0, 1, 2. Nếu biến không có thứ tự và số lượng danh mục ít, ta dùng **One-Hot Encoding** tạo các cột nhị phân 0 và 1; nhưng cách này sẽ làm số chiều tăng vọt nếu có hàng nghìn danh mục.
 >
-> Với biến có số lượng danh mục lớn, có hai hướng phổ biến:
-> - **Target Encoding** thay danh mục bằng trung bình nhãn mục tiêu, nhưng cần kết hợp làm mượt (smoothing) và tính trong Cross-Validation để tránh quá khớp.
-> - **Hashing Trick** dùng hàm băm nén danh mục vào vector kích thước cố định, tiết kiệm bộ nhớ và xử lý được danh mục mới lúc vận hành, đổi lại có thể xảy ra va chạm băm.
+> Khi số lượng danh mục quá lớn, ta thường chọn một trong hai cách sau:
+> - **Target Encoding**: thay mỗi danh mục bằng giá trị trung bình của nhãn mục tiêu. Cách này gọn, nhưng cần kết hợp kỹ thuật làm mượt (smoothing) và tính trong Cross-Validation để tránh quá khớp.
+> - **Hashing Trick**: dùng hàm băm nén danh mục vào một vector có kích thước cố định. Cách này tiết kiệm bộ nhớ và xử lý được các danh mục mới phát sinh lúc vận hành, dù phải chấp nhận khả năng xảy ra va chạm băm.
 
 *(Chuyển Slide 9)*
 
 ---
 
 ## Slide 9: Feature Crossing & Positional Embeddings *(~45 giây)*
-> Tiếp theo là hai kỹ thuật tạo đặc trưng nâng cao hơn. **Feature Crossing** ghép hai hay nhiều biến thành một đặc trưng mới, ví dụ `Loại xe` kết hợp với `Khung giờ`, giúp mô hình tuyến tính nắm bắt tương tác giữa các thuộc tính. Tuy nhiên cần tránh ghép các cột có quá nhiều danh mục để không làm tăng đột biến số chiều.
+> Hai kỹ thuật tiếp theo dùng để biểu diễn các mối quan hệ phức tạp hơn.
 >
-> **Positional Embeddings** dùng cho dữ liệu chuỗi như văn bản hoặc lịch sử hành vi. Vì các kiến trúc như Transformer xử lý các phần tử song song, việc cộng thêm vector mã hóa vị trí giúp mô hình phân biệt được thứ tự trước sau trong chuỗi.
+> Trước hết là **Feature Crossing**, tức ghép hai hoặc nhiều biến thành một đặc trưng mới, ví dụ kết hợp loại xe với khung giờ. Cách làm này giúp mô hình tuyến tính nắm bắt được tương tác giữa các thuộc tính. Tuy nhiên cần tránh ghép các cột có quá nhiều danh mục vì sẽ làm số chiều bùng nổ.
+>
+> Còn **Positional Embeddings** dùng cho dữ liệu dạng chuỗi như văn bản hoặc chuỗi hành vi người dùng. Vì các kiến trúc như Transformer xử lý các phần tử song song nên tự nó không phân biệt được thứ tự trước sau. Do đó, ta cộng thêm một vector mã hóa vị trí vào đầu vào để mô hình nhận biết được thứ tự trong chuỗi.
 
 *(Chuyển Slide 10)*
 
 ---
 
 ## Slide 10: Data Leakage – Khái niệm & Tác hại *(~50 giây)*
-> Em xin chuyển sang phần ba về **Data Leakage** (rò rỉ dữ liệu) — một trong những lỗi nghiêm trọng nhất khi xây dựng hệ thống học máy.
+> Em xin chuyển sang phần tư về **Data Leakage**, tức rò rỉ dữ liệu — một trong những lỗi nghiêm trọng nhất khi triển khai hệ thống học máy.
 >
-> Data Leakage xảy ra khi thông tin từ tương lai hoặc từ chính nhãn mục tiêu vô tình lọt vào dữ liệu huấn luyện, trong khi lúc triển khai thực tế mô hình không có thông tin đó. Hậu quả là mô hình đạt kết quả rất cao khi đánh giá offline, nhưng suy giảm nghiêm trọng khi đưa vào vận hành.
+> Rò rỉ dữ liệu xảy ra khi thông tin từ tập kiểm thử hoặc từ tương lai vô tình lọt vào quá trình huấn luyện, trong khi lúc dự đoán thật thì mô hình không hề có thông tin đó. Hậu quả là điểm đánh giá lúc thử nghiệm rất cao, có thể lên tới 98 hay 99%, nhưng khi đưa vào vận hành thực tế thì mô hình sai lệch nghiêm trọng.
 >
-> Ví dụ trong bài toán dự đoán bệnh nhân có chuyển nặng hay không ngay lúc mới vào viện: nếu dữ liệu huấn luyện chứa cột `Mã_khoa_điều_trị`, mô hình sẽ học rất chính xác trên tập kiểm thử. Nhưng thực tế tại thời điểm tiếp nhận ban đầu, bệnh nhân chưa được phân khoa, nên đặc trưng này không tồn tại khi dự đoán thật.
+> Như ví dụ trong y tế trên slide: giả sử ta muốn dự đoán bệnh nhân có chuyển nặng hay không ngay lúc mới vào viện. Nếu dữ liệu huấn luyện có cột mã khoa điều trị hoặc ngày nhập viện, mô hình sẽ học rất chính xác trên tập kiểm thử. Nhưng thực tế, bệnh nhân phải khám xong mới được phân khoa điều trị; tại thời điểm vừa đến tiếp nhận, thông tin này chưa hề tồn tại.
 
 *(Chuyển Slide 11)*
 
 ---
 
 ## Slide 11: 5 Nguyên nhân gây Data Leakage phổ biến *(~1 phút)*
-> Có năm nguyên nhân phổ biến gây ra rò rỉ dữ liệu:
-> 1. **Tiền xử lý trước khi chia tập**: tính min, max hoặc mean trên toàn bộ dữ liệu trước khi chia Train/Test.
-> 2. **Rò rỉ theo thời gian**: dùng chia ngẫu nhiên cho dữ liệu chuỗi thời gian, khiến dữ liệu tương lai dự đoán quá khứ.
-> 3. **Rò rỉ theo nhóm**: dữ liệu của cùng một thực thể, như nhiều ảnh X-quang của cùng một bệnh nhân, nằm ở cả Train và Test.
-> 4. **Dữ liệu trùng lặp**: bản ghi giống nhau chưa được loại bỏ nên xuất hiện ở cả hai tập.
-> 5. **Biến đại diện cho nhãn (Target Proxy)**: đặc trưng chỉ xuất hiện sau khi kết quả đã xảy ra, như cột `số_tiền_được_duyệt` khi dự đoán hồ sơ có được duyệt vay hay không.
+> Vậy rò rỉ dữ liệu thường xuất phát từ đâu? Trên slide là năm nguyên nhân hay gặp nhất:
+> 1. **Tiền xử lý trước khi chia tập**: ví dụ chuẩn hóa hay điền khuyết trên toàn bộ bảng dữ liệu trước khi chia Train và Test.
+> 2. **Rò rỉ theo thời gian**: dùng chia ngẫu nhiên cho dữ liệu chuỗi thời gian, khiến mô hình lấy dữ liệu tương lai để dự đoán quá khứ.
+> 3. **Rò rỉ theo nhóm**: dữ liệu của cùng một đối tượng, chẳng hạn nhiều ảnh X-quang của cùng một bệnh nhân, nằm ở cả tập Train lẫn tập Test.
+> 4. **Dữ liệu trùng lặp**: không lọc sạch từ đầu khiến cùng một bản ghi xuất hiện ở cả hai tập.
+> 5. **Biến đại diện cho nhãn (Target Proxy)**: cột đặc trưng chỉ xuất hiện sau khi sự kiện mục tiêu đã xảy ra, như cột số tiền được duyệt trong bài toán dự đoán hồ sơ có được duyệt vay hay không.
 
 *(Chuyển Slide 12)*
 
 ---
 
 ## Slide 12: Phòng chống & Phát hiện Data Leakage *(~1 phút)*
-> Để phòng chống Data Leakage, nguyên tắc quan trọng nhất là luôn chia tập Train và Test trước khi tiền xử lý, đồng thời đóng gói các bước như imputation và scaling trong `Pipeline` để đảm bảo chỉ `fit` trên tập Train trong từng vòng Cross-Validation. Với dữ liệu thời gian cần dùng **Temporal Split**, với dữ liệu phân nhóm dùng **GroupKFold**, và luôn kiểm tra xem đặc trưng có sẵn tại thời điểm dự đoán thực tế hay không.
+> Để phòng chống Data Leakage, nguyên tắc quan trọng nhất là luôn chia tập Train và Test trước khi chạm vào dữ liệu. Ta cũng nên đóng gói toàn bộ bước tiền xử lý và mô hình vào `Pipeline` của Scikit-learn để đảm bảo mọi phép tính thống kê chỉ `fit` trên tập Train trong từng vòng Cross-Validation.
 >
-> Để phát hiện sớm, cần kiểm tra lại quy trình ngay khi thấy độ chính xác cao bất thường so với thực tế bài toán, hoặc khi có một đặc trưng đơn lẻ chiếm độ quan trọng vượt trội bất thường.
+> Ngoài ra, cần chia tập đúng theo bản chất dữ liệu: dùng **Temporal Split** cho dữ liệu thời gian, **GroupKFold** cho dữ liệu theo nhóm đối tượng, và luôn kiểm tra lại xem tại thời điểm dự đoán thật thì các đặc trưng này đã tồn tại hay chưa.
+>
+> Còn về dấu hiệu nhận biết sớm: nếu thấy điểm đánh giá cao bất thường so với thực tế bài toán, hoặc có một đặc trưng đơn lẻ chiếm độ quan trọng vượt trội hẳn so với các biến còn lại, ta cần rà soát lại nguồn gốc của đặc trưng đó ngay.
 
 *(Chuyển Slide 13)*
 
 ---
 
 ## Slide 13: Đánh giá đặc trưng – Feature Importance *(~1 phút)*
-> Sang phần cuối về đánh giá đặc trưng tốt. Việc thêm quá nhiều đặc trưng không đồng nghĩa mô hình sẽ tốt hơn, vì các biến thừa gây chậm và dễ quá khớp. Ta cần đánh giá **Feature Importance** để chọn lọc.
+> Em xin sang phần cuối về cách đánh giá một đặc trưng tốt. Không phải cứ thêm nhiều đặc trưng thì mô hình sẽ tốt hơn, vì các biến thừa vừa làm mô hình nặng và chậm, vừa dễ gây quá khớp. Do đó ta cần đo **Feature Importance** để chọn lọc lại.
 >
-> Có ba cách phổ biến: **Built-in Tree Importance** tính nhanh trên mô hình cây nhưng dễ thiên lệch về cột có nhiều giá trị phân biệt. **Permutation Importance** khách quan hơn bằng cách xáo trộn ngẫu nhiên từng cột trên tập Validation rồi đo mức giảm hiệu năng, và áp dụng được cho mọi mô hình. Cuối cùng, **SHAP** dựa trên lý thuyết trò chơi giúp giải thích đóng góp của từng đặc trưng ở cả mức toàn cục lẫn từng dự đoán riêng lẻ.
+> Có ba phương pháp phổ biến trên slide:
+> - **Built-in Tree Importance** tính rất nhanh trên mô hình cây, nhưng dễ thiên vị các cột có nhiều giá trị phân biệt.
+> - **Permutation Importance** khách quan hơn, hoạt động bằng cách xáo trộn ngẫu nhiên từng cột trên tập Validation rồi đo mức sụt giảm hiệu năng, và áp dụng được cho mọi loại mô hình.
+> - **SHAP** dựa trên lý thuyết trò chơi, cho phép đo chính xác đóng góp của từng đặc trưng không chỉ trên toàn tập dữ liệu mà còn trên từng mẫu dự đoán riêng lẻ.
 
 *(Chuyển Slide 14)*
 
 ---
 
 ## Slide 14: Tính tổng quát hóa (Feature Generalization) *(~50 giây)*
-> Bên cạnh độ quan trọng trên dữ liệu hiện tại, một đặc trưng tốt cần có khả năng tổng quát hóa trên dữ liệu mới, thể hiện qua hai tiêu chí:
-> - **Feature Coverage**: tỷ lệ mẫu có giá trị cho đặc trưng đó; nên tránh các đặc trưng quá thưa chỉ xuất hiện ở rất ít trường hợp vì dễ gây quá khớp.
-> - **Distribution Stability**: phân phối của đặc trưng cần ổn định theo thời gian để hạn chế tình trạng Data Drift khi vận hành lâu dài.
+> Bên cạnh độ quan trọng trên dữ liệu hiện có, một đặc trưng tốt cần giữ được hiệu quả ổn định khi gặp dữ liệu mới trong tương lai. Điều này được đánh giá qua hai tiêu chí:
+> - Thứ nhất là **Feature Coverage**, tức tỷ lệ mẫu có giá trị cho đặc trưng đó. Ta nên tránh các đặc trưng quá thưa, chỉ xuất hiện ở dưới 1% mẫu dữ liệu vì mô hình rất dễ ghi nhớ quá mức.
+> - Thứ hai là **Distribution Stability**, đòi hỏi phân phối của đặc trưng không biến động quá nhanh theo thời gian để hạn chế tình trạng Data Drift.
+>
+> Tóm lại, ta luôn cần cân bằng giữa việc mô tả chi tiết cho bài toán hiện tại và giữ cho đặc trưng ổn định lâu dài.
 
-*(Bỏ qua Slide 15 và Slide 16 — chuyển thẳng sang Slide cuối)*
+*(Bỏ qua Slide 15 và Slide 16 — chuyển thẳng sang Slide cảm ơn)*
 
 ---
 
 ## Kết thúc *(~10 giây)*
-> Trên đây là phần trình bày của em về Chương 5: Feature Engineering. Em cảm ơn thầy đã theo dõi.
-
+> Dạ trên đây là phần trình bày của em về Chương 5: Feature Engineering. Em cảm ơn thầy đã theo dõi ạ.
