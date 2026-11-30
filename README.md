@@ -12,12 +12,16 @@ Báo cáo chuyên đề Seminar môn Học Máy (Machine Learning).
 
 ```text
 ├── .vscode/
-│   └── settings.json             # Cấu hình tự động mở file Markdown ở dạng Preview
-├── docs/                         # Tài liệu / Slide thuyết trình (PPTX, PDF)
-├── src/                          # Code demo (nếu có)
-├── SEMINAR_NOTE_CHAPTER_5.md     # Bản ghi chú chi tiết lý thuyết, dàn ý slide và references
-├── .gitignore                    # Bộ lọc file không cần thiết khi commit
-└── README.md                     # Giới thiệu tổng quan dự án
+│   └── settings.json                        # Cấu hình tự động mở file Markdown ở dạng Preview
+├── docs/
+│   ├── SLIDE_CONTENT.md                     # Nội dung chi tiết từng slide
+│   ├── SPEAKER_SCRIPT.md                    # Lời thoại thuyết trình đầy đủ
+│   └── VIDEO_SCRIPT.md                      # Kịch bản quay video rút gọn
+├── Feature_Engineering_Essentials.pptx      # Slide thuyết trình chính thức (PowerPoint)
+├── Feature_Engineering_Essentials.mp4       # Video quay thuyết trình seminar (Git LFS)
+├── SEMINAR_NOTE_CHAPTER_5.md                # Bản ghi chú chi tiết lý thuyết, dàn ý slide và references
+├── .gitignore                               # Bộ lọc file không cần thiết khi commit
+└── README.md                                # Giới thiệu tổng quan dự án
 ```
 
 ---
@@ -45,6 +49,9 @@ Báo cáo chuyên đề Seminar môn Học Máy (Machine Learning).
 Xem chi tiết toàn bộ lý thuyết, dàn ý 17 slides tinh gọn và danh mục tài liệu/video tham khảo tại:  
 👉 [SEMINAR_NOTE_CHAPTER_5.md](SEMINAR_NOTE_CHAPTER_5.md)
 
-Xem nội dung chi tiết từng slide và lời thoại thuyết trình (20–25 phút) tại:
+Xem nội dung chi tiết từng slide, lời thoại và sản phẩm nộp bài tại:
+- **Slide thuyết trình (PowerPoint):** [Feature_Engineering_Essentials.pptx](Feature_Engineering_Essentials.pptx)
+- **Video thuyết trình:** [Feature_Engineering_Essentials.mp4](Feature_Engineering_Essentials.mp4)
 - **Nội dung Slide:** [docs/SLIDE_CONTENT.md](docs/SLIDE_CONTENT.md)
-- **Lời thoại Thuyết trình:** [docs/SPEAKER_SCRIPT.md](docs/SPEAKER_SCRIPT.md)
+- **Lời thoại Thuyết trình (đầy đủ):** [docs/SPEAKER_SCRIPT.md](docs/SPEAKER_SCRIPT.md)
+- **Kịch bản Quay Video (rút gọn):** [docs/VIDEO_SCRIPT.md](docs/VIDEO_SCRIPT.md)
