@@ -29,7 +29,7 @@
 ---
 
 ## Slide 2: Nội dung chính *(~20 giây)*
-> Bài trình bày của em gồm bốn phần chính: thứ nhất là vai trò của Feature Engineering và sự khác biệt giữa đặc trưng tự học với đặc trưng thủ công; thứ hai là các kỹ thuật xử lý đặc trưng phổ biến; thứ ba là vấn đề rò rỉ dữ liệu (Data Leakage) và cách phòng tránh; cuối cùng là tiêu chí đánh giá một đặc trưng tốt.
+> Bài trình bày của em gồm năm phần chính: thứ nhất là bản chất và vai trò của Feature Engineering; thứ hai là so sánh giữa đặc trưng tự học và đặc trưng thủ công; thứ ba là sáu kỹ thuật xử lý đặc trưng cốt lõi; thứ tư là vấn đề rò rỉ dữ liệu (Data Leakage) và cách phòng tránh; cuối cùng là tiêu chí đánh giá một đặc trưng tốt.
 
 *(Chuyển Slide 3)*
 
@@ -161,3 +161,4 @@
 
 ## Kết thúc *(~10 giây)*
 > Trên đây là phần trình bày của em về Chương 5: Feature Engineering. Em cảm ơn thầy đã theo dõi.
+
